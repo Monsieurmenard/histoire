@@ -114,9 +114,12 @@ const JEUX = [
     sousTitre: "le scribe de Tlatelolco",
     niveau: "Secondaire 2",
     chapitre: "Chapitre 2 · Le colonialisme européen",
-    duree: "Environ 30 minutes",
-    resume: "Tlatelolco, 1576. Les Castillans ont dessiné tes terres comme si elles étaient vides. Écoute les aînés, lis les vrais documents, et rends à la carte ce qui y était.",
-    bientot: "Novembre 2026"
+    dossier: "carte-repeinte/",
+    duree: "Environ 30 minutes, + une extension",
+    resume: "Tlatelolco, 1576. Les Castillans ont dessiné tes terres comme si elles étaient vides. Écoute les aînés, lis les vrais documents, affronte les officiers du roi et rends à la carte ce qui y était.",
+    beta: true,
+    nouveau: true,
+    carte: true
   }
   // , { titre: "Prochain jeu", dossier: "prochain-jeu/", niveau: "Secondaire 4", chapitre: "…", duree: "…", resume: "…" }
 ];
@@ -144,10 +147,10 @@ NIVEAUX.forEach(n => {
 });
 
 function carte(j, k) {
-  const a = document.createElement('article'); a.className = 'card' + (j.maj ? ' maj' : '') + (j.bientot ? ' teaser' : '');
-  a.innerHTML = `${j.maj ? '<div class="majbadge" aria-hidden="true">Mis à jour</div>' : ''}${j.bientot ? '<div class="majbadge bientot" aria-hidden="true">Bientôt</div>' : ''}<div class="art"><canvas width="160" height="60" aria-hidden="true"></canvas></div>
+  const a = document.createElement('article'); a.className = 'card' + (j.maj ? ' maj' : '') + (j.bientot || j.carte ? ' teaser' : '');
+  a.innerHTML = `${j.maj ? '<div class="majbadge" aria-hidden="true">Mis à jour</div>' : ''}${j.bientot ? '<div class="majbadge bientot" aria-hidden="true">Bientôt</div>' : ''}${j.nouveau ? '<div class="majbadge" aria-hidden="true">Nouveau</div>' : ''}<div class="art"><canvas width="160" height="60" aria-hidden="true"></canvas></div>
     <div class="body">
-      <div class="tags">${j.beta ? '<span class="tag beta">Bêta</span>' : ''}${j.verrou ? '<span class="tag lock">Accès réservé</span>' : ''}${j.maj ? `<span class="tag maj">Mise à jour · ${j.maj.date}</span>` : ''}${j.bientot ? `<span class="tag codex">Bientôt · ${j.bientot}</span>` : ''}</div>
+      <div class="tags">${j.beta ? '<span class="tag beta">Bêta</span>' : ''}${j.verrou ? '<span class="tag lock">Accès réservé</span>' : ''}${j.nouveau ? '<span class="tag maj">Nouveau</span>' : ''}${j.maj ? `<span class="tag maj">Mise à jour · ${j.maj.date}</span>` : ''}${j.bientot ? `<span class="tag codex">Bientôt · ${j.bientot}</span>` : ''}</div>
       <h3>${j.titre}${j.sousTitre ? `<small>${j.sousTitre}</small>` : ''}</h3>
       <p>${j.resume}</p>
       ${j.maj ? `<div class="nouveau"><b>Quoi de neuf?</b><ul>${j.maj.nouveautes.map(n => `<li>${n}</li>`).join('')}</ul></div>` : ''}
@@ -155,7 +158,7 @@ function carte(j, k) {
       ${j.bientot ? `<span class="play off">Arrive en ${j.bientot.toLowerCase()}</span>` : `<a class="play" href="${j.dossier}">${j.verrou ? 'Entrer le mot de passe ▶' : 'Jouer ▶'}</a>`}
     </div>`;
   const c = a.querySelector('canvas');
-  if (j.bientot) dessinerCarte(c);
+  if (j.bientot || j.carte) dessinerCarte(c, !j.bientot);
   else if (j.verrou) dessinerCadenas(c, k);
   else dessinerCiel(c, k);
   return a;
@@ -183,7 +186,7 @@ function dessinerCadenas(c, graine) {
   g.fillText('1840', -10, 0); g.fillText('1896', -10, 11); g.strokeStyle = '#a1262a'; g.strokeRect(-14, -10, 30, 25); g.restore();
 }
 // teaser de La Carte repeinte : une carte castillane presque vide, à moitié repeinte à la manière des codex
-function dessinerCarte(c) {
+function dessinerCarte(c, sortie) {
   const g = c.getContext('2d'), P = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
   P(0, 0, 160, 60, '#d7dccb');                                   // la mer
   for (let y = 4; y < 60; y += 6) for (let x = (y % 12 ? 0 : 3); x < 160; x += 6) P(x, y, 3, 1, '#b9c2b0');
@@ -205,7 +208,7 @@ function dessinerCarte(c) {
   // frise en escalier (grecque) en bas, et le point d'interrogation du teaser
   P(0, 54, 160, 6, '#efe2c0'); for (let x = 0; x < 160; x += 8) { P(x, 55, 1, 4, '#b23f2a'); P(x, 55, 4, 1, '#b23f2a'); P(x + 3, 55, 1, 2, '#b23f2a'); P(x + 4, 58, 4, 1, '#b23f2a'); }
   P(0, 54, 160, 1, '#1d1813');
-  g.fillStyle = '#b23f2a'; g.font = 'bold 14px Georgia, serif'; g.fillText('?', 132, 40);
+  if (!sortie) { g.fillStyle = '#b23f2a'; g.font = 'bold 14px Georgia, serif'; g.fillText('?', 132, 40); }
 }
 // petit ciel étoilé en pixel art pour l'illustration de chaque carte
 function dessinerCiel(c, graine) {
