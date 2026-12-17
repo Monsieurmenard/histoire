@@ -105,9 +105,9 @@ const JEUX = [
     niveau: "Secondaire 4",
     chapitre: "Chapitre 1 · La formation du régime fédéral canadien",
     duree: "Environ 15 minutes par vie",
-    resume: "Six personnes, six trajectoires, un même demi-siècle. À chaque carte, un choix, puis ce qui s'est vraiment passé. Réservé aux élèves de 4e secondaire.",
+    resume: "Six personnes, six trajectoires, un même demi-siècle. À chaque carte, un choix, puis ce qui s'est vraiment passé.",
     beta: true,
-    verrou: true
+    registre: true
   },
   {
     titre: "La Carte repeinte",
@@ -183,22 +183,23 @@ function carte(j, k) {
   if (j.mystere) dessinerMystere(c);
   else if (j.lumieres) dessinerLumieres(c);
   else if (j.bientot || j.carte) dessinerCarte(c, !j.bientot);
-  else if (j.verrou) dessinerCadenas(c, k);
+  else if (j.verrou || j.registre) dessinerCadenas(c, k, !j.verrou);
   else dessinerCiel(c, k);
   return a;
 }
 // si on arrive avec un lien direct (#sec2, #sec4), on descend à la bonne section une fois la page construite
 if (location.hash) { const cible = document.querySelector(location.hash); if (cible) cible.scrollIntoView(); }
 // cadenas en pixel art sur papier de registre, pour les jeux protégés
-function dessinerCadenas(c, graine) {
+function dessinerCadenas(c, graine, ouvert) {
   const g = c.getContext('2d');
   g.fillStyle = '#e2e9eb'; g.fillRect(0, 0, 160, 60);
   g.fillStyle = '#c9d5d9'; for (let y = 7; y < 60; y += 8) g.fillRect(0, y, 160, 1);
   g.fillStyle = '#d7a3a0'; g.fillRect(22, 0, 1, 60);
   // anse
   g.fillStyle = '#5a6670';
-  for (let a = 0; a <= 180; a += 2) { const r = a * Math.PI / 180; g.fillRect(80 + Math.cos(r) * 11 | 0, 24 - Math.sin(r) * 12 | 0, 3, 3); }
-  g.fillRect(69, 24, 3, 6); g.fillRect(89, 24, 3, 6);
+  const dy = ouvert ? -7 : 0;   // déverrouillé : l'anse est soulevée et sortie d'un côté
+  for (let a = 0; a <= 180; a += 2) { const r = a * Math.PI / 180; g.fillRect(80 + Math.cos(r) * 11 | 0, 24 + dy - Math.sin(r) * 12 | 0, 3, 3); }
+  g.fillRect(69, 24 + dy, 3, 6 - dy); if (!ouvert) g.fillRect(89, 24, 3, 6); else g.fillRect(89, 24 + dy, 3, 3);
   // corps
   g.fillStyle = '#a1262a'; g.fillRect(64, 29, 33, 24);
   g.fillStyle = '#c6453f'; g.fillRect(64, 29, 33, 3);

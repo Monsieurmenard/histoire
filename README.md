@@ -8,15 +8,15 @@ Site : https://monsieurmenard.github.io/histoire/
 
 - `index.html` : page d'accueil, avec une section par niveau (Secondaire 2, Secondaire 4)
 - `ciel-des-humanistes/` : Le Ciel des humanistes (sec. 2, chapitre 1, Renaissance et humanisme)
-- `six-vies/` : Six vies, 1840-1896 (sec. 4, chapitre 1), **version bêta protégée par mot de passe** (carte « Accès réservé » sur la page d'accueil). Lien direct : https://monsieurmenard.github.io/histoire/six-vies/
+- `six-vies/` : Six vies, 1840-1896 (sec. 4, chapitre 1), version bêta, ouverte à tous depuis le 17 décembre 2026 (plus de mot de passe). Lien direct : https://monsieurmenard.github.io/histoire/six-vies/
 
 - `carte-repeinte/` : La Carte repeinte, le scribe de Tlatelolco (sec. 2, chapitre 2, colonialisme européen), version bêta, avec l'extension « Les archives de Tlaxcala » débloquée à la fin du jeu. Lien direct : https://monsieurmenard.github.io/histoire/carte-repeinte/
 
-## Jeux protégés par mot de passe
+Pastilles « Bientôt » (sans jeu en ligne) : Lumières et ombres (sec. 2, chapitre 3, février 2027) et un jeu mystère (sec. 2, chapitre 4, avril 2027).
 
-Le fichier `six-vies/index.html` est **chiffré** : il ne contient que du texte illisible tant qu'on n'entre pas le mot de passe.
+## Protéger un jeu par mot de passe
 
-⚠️ Pour corriger Six vies, **ne remplace jamais** ce fichier par la version normale du jeu : elle deviendrait lisible par tout le monde, et l'historique de GitHub la garderait même après suppression. Demande plutôt à Claude de rechiffrer la nouvelle version.
+Aucun jeu n'est protégé pour l'instant. Pour en protéger un, demande à Claude de chiffrer son fichier, et ajoute `verrou: true` à son bloc dans la liste `JEUX` (carte « Accès réservé »).
 
 ## Liens directs par niveau
 
