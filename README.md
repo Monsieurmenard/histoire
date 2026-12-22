@@ -12,11 +12,13 @@ Site : https://monsieurmenard.github.io/histoire/
 
 - `carte-repeinte/` : La Carte repeinte, le scribe de Tlatelolco (sec. 2, chapitre 2, colonialisme européen), version bêta, avec l'extension « Les archives de Tlaxcala » débloquée à la fin du jeu. Lien direct : https://monsieurmenard.github.io/histoire/carte-repeinte/
 
+- `lumieres-et-ombres/` : Lumières et ombres (sec. 2, chapitre 3, révolutions américaine et française), en construction, fichier chiffré, sortie prévue en février 2027.
+
 Pastilles « Bientôt » : Lumières et ombres (sec. 2, chapitre 3, février 2027) et un jeu mystère (sec. 2, chapitre 4, avril 2027).
 
 ## Protéger un jeu par mot de passe
 
-Le jeu mystère du chapitre 4 (`chapitre-4/`) est en construction : son fichier est chiffré (AES-256) et s'ouvre seulement avec le code de M. Ménard, qui ne doit jamais être écrit dans ce dépôt public. Pour protéger un autre jeu, demande à Claude de chiffrer son fichier, et ajoute `verrou: true` à son bloc dans la liste `JEUX` (carte « Accès réservé »).
+Lumières et ombres (`lumieres-et-ombres/`) et le jeu mystère du chapitre 4 (`chapitre-4/`) sont en construction : leur fichier est chiffré (AES-256) et s'ouvre seulement avec le code de M. Ménard, qui ne doit jamais être écrit dans ce dépôt public. Pour protéger un autre jeu, demande à Claude de chiffrer son fichier, et ajoute `verrou: true` à son bloc dans la liste `JEUX` (carte « Accès réservé »).
 
 ## Liens directs par niveau
 
