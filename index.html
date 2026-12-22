@@ -137,17 +137,17 @@ const JEUX = [
     lumieres: true
   },
   {
-    titre: "Jeu mystère",
-    sousTitre: "chapitre 4",
+    titre: "Rat des villes, rat des usines",
+    sousTitre: "la révolution industrielle, à hauteur de rat",
     niveau: "Secondaire 2",
-    chapitre: "Chapitre 4",
+    chapitre: "Chapitre 4 · La révolution industrielle",
     dossier: "chapitre-4/",
-    duree: "Durée secrète",
-    resume: "Quelque chose se prépare sous la toile. Aucun indice pour l'instant… Revenez voir.",
+    duree: "Trois actes, seize mini-jeux",
+    resume: "Faufilez-vous dans l'Angleterre des machines : la campagne qu'on clôture, la mine, la fonderie, les beaux quartiers. Spéculez à la Bourse, conduisez le train, recrutez des camarades. Certaines vedettes à poil et à plumes vous rappelleront quelqu'un…",
     bientot: "Avril 2027",
     construction: true,
     code: true,
-    mystere: true
+    rat: true
   }
   // , { titre: "Prochain jeu", dossier: "prochain-jeu/", niveau: "Secondaire 4", chapitre: "…", duree: "…", resume: "…" }
 ];
@@ -186,7 +186,7 @@ function carte(j, k) {
       ${j.bientot ? `<span class="play off">${/\d/.test(j.bientot) ? 'Arrive en ' + j.bientot.toLowerCase() : 'Arrive bientôt'}</span>${j.code ? `<a class="aucode" href="${j.dossier}">J'ai un code d'accès</a>` : ''}` : `<a class="play" href="${j.dossier}">${j.verrou ? 'Entrer le mot de passe ▶' : 'Jouer ▶'}</a>`}
     </div>`;
   const c = a.querySelector('canvas');
-  if (j.mystere) dessinerMystere(c);
+  if (j.rat) dessinerRat(c);
   else if (j.lumieres) dessinerLumieres(c);
   else if (j.bientot || j.carte) dessinerCarte(c, !j.bientot);
   else if (j.verrou || j.registre) dessinerCadenas(c, k, !j.verrou);
@@ -262,25 +262,19 @@ function dessinerLumieres(c) {
   P(0, 54, 160, 6, '#1d1813'); for (let x = 2; x < 160; x += 6) P(x, 56, 3, 1, x < 80 ? '#d9b25f' : '#6a5a8a');
   g.fillStyle = '#b23f2a'; g.font = 'bold 14px Georgia, serif'; g.fillText('?', 106, 38);
 }
-// teaser mystère : un objet caché sous une toile, scellé d'un cachet de cire « 4 ». Rien ne dévoile le jeu.
-function dessinerMystere(c) {
+// Rat des villes, rat des usines : un rat en casquette sur une poutre, devant les cheminées
+function dessinerRat(c) {
   const g = c.getContext('2d'), P = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
-  P(0, 0, 160, 60, '#2a2420');
-  for (let y = 0; y < 52; y += 4) P(0, y, 160, 1, '#312a25');                                  // planches du mur
-  // le faisceau de lumière qui tombe sur la toile
-  for (let y = 0; y < 52; y++) { const w = 20 + y * .9; P(80 - w / 2 | 0, y, w | 0, 1, 'rgba(255,236,190,.07)'); }
-  // la toile drapée (forme arrondie, plis)
-  for (let y = 0; y < 30; y++) { const w = Math.min(70, 18 + y * 3.4); P(80 - w / 2 | 0, 22 + y, w | 0, 1, y % 5 ? '#b8ab8f' : '#a1937a'); }
-  for (let y = 16; y < 22; y++) { const w = 10 + (y - 16) * 1.6; P(80 - w / 2 | 0, y, w | 0, 1, '#c4b89c'); }
-  for (let i = 0; i < 4; i++) for (let y = 30; y < 51; y += 2) P(56 + i * 15 + (y % 4 ? 1 : 0), y, 1, 1, '#8d806a');   // plis verticaux
-  P(45, 51, 70, 1, '#6b604e');
-  // le cachet de cire
-  for (let y = -6; y <= 6; y++) { const w = Math.sqrt(36 - y * y) * 2; P(80 - w / 2 | 0, 36 + y, w | 0, 1, '#9e2a24'); }
-  P(77, 31, 6, 1, '#c24a40');
-  g.fillStyle = '#efe2c0'; g.font = 'bold 9px Georgia, serif'; g.fillText('4', 77, 39);
-  // le sol et les points d'interrogation
-  P(0, 52, 160, 8, '#1d1813'); for (let x = 2; x < 160; x += 6) P(x, 56, 3, 1, '#4a3f36');
-  g.fillStyle = '#b23f2a'; g.font = 'bold 14px Georgia, serif'; g.fillText('?', 128, 30); g.fillText('?', 24, 40);
+  for (let y = 0; y < 60; y++) for (let x = 0; x < 160; x++) { const a = Math.atan2(y - 50, x - 112); P(x, y, 1, 1, Math.floor(a / .2 + 40) % 2 ? '#f3cb74' : '#e6a040'); }   // soleil en rayons
+  [[0, 26, 24], [24, 34, 18], [42, 22, 22], [64, 32, 26], [90, 28, 16], [106, 36, 26], [132, 24, 28]].forEach(([x, y, w], i) => {
+    P(x, y, w, 34, '#1c1a22'); P(x + 1, y + 1, w - 1, 33, i % 2 ? '#8c3a34' : '#a9443a');
+    if (i % 2 === 0) { P(x + 5, y - 13, 7, 14, '#1c1a22'); P(x + 6, y - 12, 5, 13, '#7a302b'); for (let f = 0; f < 4; f++) P(x + 6 + f * 3, y - 17 - f * 3, 6 + f, 4, `rgba(58,42,54,${.6 - f * .12})`); }
+    for (let k = x + 4; k < x + w - 4; k += 6) P(k, y + 6, 3, 4, (k + i) % 4 ? '#ffd977' : '#1c1a22');
+  });
+  P(0, 50, 160, 10, '#1c1a22'); P(0, 51, 160, 3, '#a9763f'); for (let x = 4; x < 160; x += 14) P(x, 55, 2, 2, '#77707a');   // la poutre
+  const C = { o: '#1c1a22', g: '#a79b93', p: '#e3a99b', c: '#5b5048', r: '#c8452f', w: '#ffffff' };
+  ['....................cccccc......', '...................cccccccc.....', '..................oocccccccccc..', '.................oppogggggo.....', '.........oooooo..oppoggggggoo...', 'p......oogggggrooogggggwoggggoo.', 'pp....oggggggrrrgggggggooggggggp', '.pp..ogggggggrrrggggggggggggoo..', '..pppggggggggrrgggggggggoooo....', '.....ogggggggggggggggooo........', '......ogggoooooogggoo...........', '......opp......opp..............']
+    .forEach((l, y) => [...l].forEach((q, x) => { if (C[q]) P(52 + x * 2, 26 + y * 2, 2, 2, C[q]); }));
 }
 // petit ciel étoilé en pixel art pour l'illustration de chaque carte
 function dessinerCiel(c, graine) {
