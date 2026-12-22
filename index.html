@@ -64,6 +64,12 @@
   .niveau > h2{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin:0 0 18px;padding-bottom:10px;border-bottom:2px solid rgba(226,174,72,.5)}
   .niveau > h2 b{font-family:var(--pix);font-weight:700;color:var(--gold2);font-size:clamp(26px,4.5vw,34px);line-height:1}
   .niveau > h2 i{font-weight:400;font-size:16px;color:var(--parch2)}
+  .noteia{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 16px;max-width:680px;margin:22px auto 0;padding:12px 18px;border:2px solid var(--gold3);border-radius:4px;background:rgba(15,20,51,.55);box-shadow:inset 0 0 0 1px rgba(244,217,143,.15)}
+  .noteia .eti{font-family:var(--pix);font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--night);background:var(--gold2);padding:3px 8px;border-radius:2px}
+  .noteia span.t{font-size:16px;color:var(--parch)}
+  .noteia a{font-family:var(--pix);font-weight:700;font-size:15px;color:var(--gold2);text-decoration:none;border-bottom:2px solid var(--gold3);padding-bottom:1px;white-space:nowrap}
+  .noteia a:hover{color:#fff;border-color:var(--gold2)}
+  .noteia a:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
   footer{margin-top:40px;text-align:center;font-size:14px;color:var(--parch2)}
   footer b{font-family:var(--pix);color:var(--gold2);font-weight:500}
 </style>
@@ -74,6 +80,7 @@
     <div class="kicker">École Joseph-François-Perrault · Histoire</div>
     <h1>Les jeux d'histoire<br>de M. Ménard</h1>
     <p>Des jeux pour explorer le passé à partir de vrais documents historiques. Choisissez un jeu, puis laissez-vous guider. Votre partie est sauvegardée dans ce navigateur.</p>
+    <div class="noteia"><span class="eti">IA</span><span class="t">Ces jeux ont été conçus avec l'aide de l'intelligence artificielle.</span><a href="ia.html">Lire la note de l'enseignant →</a></div>
   </header>
 
   <nav class="niveaux" aria-label="Aller à mon niveau" id="nav"></nav>
@@ -82,7 +89,6 @@
 
   <footer>
     <p><b>Version bêta.</b> Vous avez trouvé une erreur, un bogue ou une information douteuse? Signalez-la à votre enseignant.<br>Et n'oubliez pas : rien ne vaut un bon cahier de notes de cours!</p>
-    <p>Ces jeux ont été conçus avec l'aide de l'intelligence artificielle. <a href="ia.html" style="color:var(--gold2)">Note sur l'utilisation de l'IA</a></p>
   </footer>
 </div>
 
