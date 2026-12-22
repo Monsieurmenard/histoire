@@ -52,6 +52,8 @@
   .tag.codex{background:#b23f2a}
   .majbadge.bientot{background:#1d1813;color:#efe2c0;box-shadow:0 2px 0 #b23f2a}
   .play.off{background:#e4d1a3;color:#5a4632;box-shadow:none;border-style:dashed;cursor:default}
+  .tag.chantier{background:repeating-linear-gradient(-45deg,#e0a92e 0 9px,#efc45a 9px 18px);color:#1d1813}
+  .aucode{display:block;text-align:center;margin-top:10px;padding:6px;color:#8c2a18;font-size:15px}
   .niveaux{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:-8px 0 34px}
   .niveaux a{font-family:var(--pix);font-weight:700;font-size:17px;color:var(--ink);background:var(--parch);border:2px solid var(--ink);border-radius:3px;padding:9px 18px;box-shadow:0 0 0 2px var(--gold3),0 4px 0 2px #000;text-decoration:none}
   .niveaux a:hover{background:var(--gold2)}
@@ -137,10 +139,12 @@ const JEUX = [
     sousTitre: "chapitre 4",
     niveau: "Secondaire 2",
     chapitre: "Chapitre 4",
-    dossier: "",
+    dossier: "chapitre-4/",
     duree: "Durée secrète",
     resume: "Quelque chose se prépare sous la toile. Aucun indice pour l'instant… Revenez voir.",
     bientot: "Avril 2027",
+    construction: true,
+    code: true,
     mystere: true
   }
   // , { titre: "Prochain jeu", dossier: "prochain-jeu/", niveau: "Secondaire 4", chapitre: "…", duree: "…", resume: "…" }
@@ -172,12 +176,12 @@ function carte(j, k) {
   const a = document.createElement('article'); a.className = 'card' + (j.maj ? ' maj' : '') + (j.bientot || j.carte ? ' teaser' : '');
   a.innerHTML = `${j.maj ? '<div class="majbadge" aria-hidden="true">Mis à jour</div>' : ''}${j.bientot ? '<div class="majbadge bientot" aria-hidden="true">Bientôt</div>' : ''}${j.nouveau ? '<div class="majbadge" aria-hidden="true">Nouveau</div>' : ''}<div class="art"><canvas width="160" height="60" aria-hidden="true"></canvas></div>
     <div class="body">
-      <div class="tags">${j.beta ? '<span class="tag beta">Bêta</span>' : ''}${j.verrou ? '<span class="tag lock">Accès réservé</span>' : ''}${j.nouveau ? '<span class="tag maj">Nouveau</span>' : ''}${j.maj ? `<span class="tag maj">Mise à jour · ${j.maj.date}</span>` : ''}${j.bientot ? `<span class="tag codex">Bientôt${/\d/.test(j.bientot) ? ' · ' + j.bientot : ''}</span>` : ''}</div>
+      <div class="tags">${j.beta ? '<span class="tag beta">Bêta</span>' : ''}${j.verrou ? '<span class="tag lock">Accès réservé</span>' : ''}${j.nouveau ? '<span class="tag maj">Nouveau</span>' : ''}${j.maj ? `<span class="tag maj">Mise à jour · ${j.maj.date}</span>` : ''}${j.bientot ? `<span class="tag codex">Bientôt${/\d/.test(j.bientot) ? ' · ' + j.bientot : ''}</span>` : ''}${j.construction ? '<span class="tag chantier">En construction</span>' : ''}</div>
       <h3>${j.titre}${j.sousTitre ? `<small>${j.sousTitre}</small>` : ''}</h3>
       <p>${j.resume}</p>
       ${j.maj ? `<div class="nouveau"><b>Quoi de neuf?</b><ul>${j.maj.nouveautes.map(n => `<li>${n}</li>`).join('')}</ul></div>` : ''}
       <div class="meta">${j.chapitre} · ${j.duree}</div>
-      ${j.bientot ? `<span class="play off">${/\d/.test(j.bientot) ? 'Arrive en ' + j.bientot.toLowerCase() : 'Arrive bientôt'}</span>` : `<a class="play" href="${j.dossier}">${j.verrou ? 'Entrer le mot de passe ▶' : 'Jouer ▶'}</a>`}
+      ${j.bientot ? `<span class="play off">${/\d/.test(j.bientot) ? 'Arrive en ' + j.bientot.toLowerCase() : 'Arrive bientôt'}</span>${j.code ? `<a class="aucode" href="${j.dossier}">J'ai un code d'accès</a>` : ''}` : `<a class="play" href="${j.dossier}">${j.verrou ? 'Entrer le mot de passe ▶' : 'Jouer ▶'}</a>`}
     </div>`;
   const c = a.querySelector('canvas');
   if (j.mystere) dessinerMystere(c);
