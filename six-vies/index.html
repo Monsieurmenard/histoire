@@ -1089,6 +1089,7 @@ function homeHTML(){
   h += '<div class="tools"><button type="button" class="btn solid" data-go="carnet">Carnet de révision</button><button type="button" class="btn" data-go="destins">Les six destins</button>'+
     '<button type="button" class="btn" id="classe" aria-pressed="'+(!!store.classe)+'">Mode classe</button></div>';
   h += '<p class="note">'+done+' vie'+(done>1?"s":"")+' sur 6 vécue'+(done>1?"s":"")+'. Votre progression reste dans ce navigateur. Le mode classe agrandit le texte et ajoute des compteurs pour voter à main levée en projetant le jeu.</p>';
+  h += '<p class="note">Conçu avec l\'aide de l\'IA · <a href="https://monsieurmenard.github.io/histoire/ia.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Note sur l\'utilisation de l\'IA</a></p>';
   h += '</div>';
   return h;
 }

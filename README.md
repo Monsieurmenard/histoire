@@ -20,6 +20,12 @@ Pastilles « Bientôt » : Lumières et ombres (sec. 2, chapitre 3, février 202
 
 Lumières et ombres (`lumieres-et-ombres/`) et Rat des villes, rat des usines (`chapitre-4/`) sont en construction : leur fichier est chiffré (AES-256) et s'ouvre seulement avec le code de M. Ménard, qui ne doit jamais être écrit dans ce dépôt public. Pour protéger un autre jeu, demande à Claude de chiffrer son fichier, et ajoute `verrou: true` à son bloc dans la liste `JEUX` (carte « Accès réservé »).
 
+## Note sur l'utilisation de l'IA
+
+La page `ia.html` présente la déclaration de M. Ménard sur l'utilisation de l'IA. Elle est liée dans le pied de la page d'accueil et à l'écran titre de chaque jeu (« Conçu avec l'aide de l'IA · Note sur l'utilisation de l'IA », lien vers https://monsieurmenard.github.io/histoire/ia.html).
+
+⚠️ Chaque nouveau jeu, et chaque nouvelle version d'un jeu, doit garder ce lien à son écran titre.
+
 ## Liens directs par niveau
 
 Pour envoyer un lien à un groupe (Teams, courriel) qui arrive directement à sa section :

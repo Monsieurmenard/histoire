@@ -3129,7 +3129,7 @@ const Game = {
       </div>
       <div class="betanote"><b>Version bêta.</b> On teste ce jeu en classe pour y trouver les erreurs : si tu en vois une, signale-la à ton enseignant. Et n'oublie pas : rien ne vaut un bon cahier de notes de cours!</div>
       <div class="foot">Histoire · Secondaire 2 · Chapitre 1 : Le renouvellement de la vision de l'homme</div>
-      <div class="credit">D'après les notes de cours de M. Ménard (Montréal) · Programmé avec Claude, un modèle de langage d'Anthropic · <button type="button" class="linkbtn" id="bAbout">À propos</button> · <button type="button" class="linkbtn" id="bProf">${isProf() ? 'Mode enseignant activé' : 'Accès enseignant'}</button></div>
+      <div class="credit">D'après les notes de cours de M. Ménard (Montréal) · Programmé avec Claude, un modèle de langage d'Anthropic · <a href="https://monsieurmenard.github.io/histoire/ia.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Note sur l'utilisation de l'IA</a> · <button type="button" class="linkbtn" id="bAbout">À propos</button> · <button type="button" class="linkbtn" id="bProf">${isProf() ? 'Mode enseignant activé' : 'Accès enseignant'}</button></div>
     </div>`;
     sc.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { S.mode = b.dataset.m; applyMode(); sc.querySelectorAll('[data-m]').forEach(x => x.setAttribute('aria-pressed', x.dataset.m === S.mode)); Snd.init(); Snd.sel(); });
     $('#bAbout').onclick = () => { Snd.init(); Snd.sel(); Game.about(); };

@@ -1244,7 +1244,7 @@ FLOW.title = () => {
       ${isProf() ? `<div class="modes"><button type="button" data-m="solo" aria-pressed="${S.mode === 'solo'}">Mode solo</button><button type="button" data-m="classe" aria-pressed="${S.mode === 'classe'}">Mode classe (projection)</button></div>` : ''}
     </div>
     <div class="note"><b>Version bêta, chapitre 2.</b> Environ 25 minutes : Tlatelolco, le port de Veracruz, la table du frère et les officiers du roi. Tout le jeu principal porte sur la matière de vos notes de cours. Réussissez du premier coup pour gagner des <b>pigments</b>. On teste le jeu en classe pour y trouver les erreurs : si vous en voyez une, signalez-la à votre enseignant. Et n'oubliez pas : rien ne vaut un bon cahier de notes de cours!</div>
-    <div class="foot">Histoire, secondaire 2 · M. Ménard · <button class="linkbtn" type="button" id="bProf">${isProf() ? 'Accès enseignant activé' : 'Accès enseignant'}</button></div>`);
+    <div class="foot">Histoire, secondaire 2 · M. Ménard · Conçu avec l'aide de l'IA · <a href="https://monsieurmenard.github.io/histoire/ia.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Note sur l'utilisation de l'IA</a> · <button class="linkbtn" type="button" id="bProf">${isProf() ? 'Accès enseignant activé' : 'Accès enseignant'}</button></div>`);
   const resume = () => { const m = S.mode; S = has; S.mode = m; applyMode(); hideScreen(); };
   if (has && has.name) s.querySelector('#bCont').onclick = () => { resume(); Game.go(S.step === 'title' ? 'map' : S.step); };
   s.querySelector('#bNew').onclick = () => {
